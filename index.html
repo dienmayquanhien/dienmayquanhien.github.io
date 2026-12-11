@@ -63,8 +63,9 @@ nav.top{display:flex;gap:4px}nav.top a{padding:10px 12px;border-radius:10px;text
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
 @media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.pic{background:radial-gradient(circle at 50% 40%,#fff 0,#eef3fb 70%);aspect-ratio:4/3;display:grid;place-items:center;position:relative;cursor:pointer;border:0;padding:0;width:100%}
-.pic svg{width:66%;height:78%}.pic img{width:100%;height:100%;object-fit:contain;padding:8px}
+.pic{background:#fff;aspect-ratio:4/3;display:grid;place-items:center;position:relative;cursor:pointer;border:0;padding:0;width:100%}
+.pic svg{width:66%;height:78%}.pic img{width:100%;height:100%;object-fit:contain;padding:18px;background:#fff}
+dialog .pic img{padding:28px}
 .tag{position:absolute;left:10px;top:10px;background:var(--price);color:#fff;font-size:13px;font-weight:700;padding:3px 9px;border-radius:8px}
 .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
 .body h3{font-size:16px;font-weight:700;line-height:1.3}
