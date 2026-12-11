@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Điện máy Quân Hiền</title>
+<meta name="claude:search" content="Trang web giới thiệu sản phẩm của một cửa hàng điện máy, điện lạnh và thiết bị nhà bếp. Khách xem điều hòa, tủ lạnh, máy giặt, bếp và đồ điện dân dụng kèm giá, thông số, rồi bấm gọi điện hoặc nhắn Zalo. Có mục dịch vụ sửa chữa, lắp đặt, bảo hành và địa chỉ cửa hàng. Giao diện xanh dương theo logo, ưu tiên điện thoại.">
+<link rel="icon" href="logo_icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: thân thiện, rõ ràng như một cửa hàng quen ở thị trấn, giá và nút gọi luôn trong tầm tay
+   IDEA: tờ catalogue điện máy in màu treo ở quầy, mỗi sản phẩm một ô có giá đỏ và số hotline
+   PICTURE: cảnh minh họa gian hàng: điều hòa trên tường, tủ lạnh, máy giặt, bếp từ, đứng trên sàn có bóng
+   COLOUR and TYPE: xanh logo #1d3f9a sâu, xanh sáng #1177bb, giá đỏ #e0262b; Be Vietnam Pro
+   LAYOUT: header dính, băng hero xanh, thanh danh mục, lưới sản phẩm, dịch vụ, liên hệ, nút gọi nổi trên điện thoại */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f7fc,#0b1226);--card:light-dark(#fff,#121c36);--ink:light-dark(#111a33,#e8eefc);--mute:light-dark(#5a6684,#9fb0d6);
+--line:light-dark(#dde4f2,#24315a);--navy:#1b2f86;--deep:#120d45;--blue:#1177bb;--price:light-dark(#e0262b,#ff5a5f);--zalo:#0068ff;--soft:light-dark(#e7eefb,#18264a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:700;white-space:nowrap}
+.btn:focus-visible,.chip:focus-visible,input:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+.call{background:var(--price);color:#fff}.zalo{background:var(--zalo);color:#fff}.ghost{background:#ffffff1f;color:#fff;border:1px solid #ffffff55}
+.btn svg{width:18px;height:18px;fill:currentColor;flex:none}
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:12px;padding:8px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand img{width:44px;height:44px;border-radius:50%;background:#fff;padding:3px;box-shadow:0 0 0 1px var(--line)}
+.brand b{display:block;font-size:17px;line-height:1.1}.brand small{color:var(--mute);font-size:13px}
+nav.top{display:flex;gap:4px}nav.top a{padding:10px 12px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px}nav.top a:hover{background:var(--soft)}
+@media(max-width:900px){nav.top{display:none}}
+@media(max-width:480px){.hd .call span{display:none}.hd .call{padding:0 13px}}
+/* hero */
+.hero{background:linear-gradient(115deg,#2b3990 0%,#1b4fa0 45%,#1177bb 70%,#120d45 100%);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(32px,5vw,52px);font-weight:800;line-height:1.05}
+.hero p{font-size:17px;max-width:34em;color:#dbe7ff;margin:16px 0 22px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:10px}
+.hero .addr{margin-top:18px;font-size:15px;color:#c8d8ff;display:flex;gap:8px;align-items:flex-start}
+.hero .addr svg{width:18px;height:18px;fill:#ffb703;flex:none;margin-top:3px}
+.scene{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 30px #0004)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.scene{max-width:460px;margin:0 auto}}
+/* catalog */
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:14px 0 20px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chip{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;font-size:15px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.chip svg{width:22px;height:22px}
+.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.search{position:relative;flex:1 1 240px;max-width:340px}
+.search input{width:100%;min-height:44px;font:inherit;font-size:16px;padding:0 14px 0 40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.search svg{position:absolute;left:12px;top:12px;width:20px;height:20px;fill:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin:6px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.pic{background:radial-gradient(circle at 50% 40%,#fff 0,#e6eefb 70%);aspect-ratio:4/3;display:grid;place-items:center;position:relative;cursor:pointer;border:0;padding:0;width:100%}
+:root[data-theme=dark] .pic{background:radial-gradient(circle at 50% 40%,#2a3a66 0,#17234a 70%)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pic{background:radial-gradient(circle at 50% 40%,#2a3a66 0,#17234a 70%)}}
+.pic svg{width:66%;height:78%}.pic img{width:100%;height:100%;object-fit:contain;padding:8px}
+.tag{position:absolute;left:10px;top:10px;background:var(--price);color:#fff;font-size:13px;font-weight:700;padding:3px 9px;border-radius:8px}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body h3{font-size:16px;font-weight:700;line-height:1.3}
+.pr{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pr b{color:var(--price);font-size:20px;white-space:nowrap}.pr s{color:var(--mute);font-size:14px;white-space:nowrap}
+.specs{margin:0;padding:0;list-style:none;font-size:14px;color:var(--mute);display:grid;gap:2px}
+.specs li::before{content:"✓ ";color:var(--blue);font-weight:700}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:4px}
+.cta .btn{padding:0 8px;font-size:14px}
+@media(max-width:560px){.body{padding:10px}.body h3{font-size:14px}.pr b{font-size:17px}.specs li:nth-child(n+3){display:none}.cta{grid-template-columns:1fr}}
+.empty{padding:40px;text-align:center;color:var(--mute);grid-column:1/-1}
+/* services */
+.svc{background:var(--card);border-block:1px solid var(--line)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:22px}
+.s{padding:20px;border-radius:16px;background:var(--soft)}
+.s .ic{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#2b3990,#1177bb);display:grid;place-items:center;margin-bottom:12px}
+.s .ic svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.s h3{font-size:19px;margin-bottom:8px}.s ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
+.lead{color:var(--mute);max-width:44em;margin:10px 0 0}
+/* contact */
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;margin-top:22px;align-items:stretch}
+@media(max-width:760px){.ct{grid-template-columns:1fr}}
+.phones{display:grid;gap:10px}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.ph b{font-size:20px;letter-spacing:.5px;white-space:nowrap}.ph .g{display:flex;gap:8px}
+.map{border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+.map svg{width:100%;height:auto;display:block}
+.map .in{padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+footer{background:var(--deep);color:#c9d4f5;font-size:14px;padding-bottom:90px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer img{width:120px;background:#fff;border-radius:12px;padding:6px}
+/* floating */
+.fab{position:fixed;right:14px;bottom:14px;z-index:30;display:flex;flex-direction:column;gap:10px}
+.fab a{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;box-shadow:0 6px 18px #0005;color:#fff;text-decoration:none;font-weight:800;font-size:13px}
+.fab a svg{width:26px;height:26px;fill:#fff}
+.fab .call{animation:ring 2.4s infinite}
+@keyframes ring{0%,80%,100%{transform:scale(1)}85%{transform:scale(1.12)}90%{transform:scale(.96)}}
+/* dialog */
+dialog{border:0;border-radius:18px;padding:0;max-width:min(560px,94vw);width:100%;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0a1230aa}
+dialog .pic{aspect-ratio:16/10;cursor:default}
+dialog .body{padding:18px}
+dialog h3{font-size:20px}
+dialog .specs{font-size:15px}
+.x{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;border:0;background:#0006;color:#fff;font-size:22px;cursor:pointer}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="gw" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dfe6f2"/></linearGradient>
+<linearGradient id="gs" x1="0" x2="1"><stop offset="0" stop-color="#c9d3e3"/><stop offset=".5" stop-color="#f4f7fb"/><stop offset="1" stop-color="#b8c3d6"/></linearGradient>
+<linearGradient id="gk" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2b2f3a"/><stop offset="1" stop-color="#0d0f14"/></linearGradient>
+</defs>
+<symbol id="p-ac" viewBox="0 0 200 120"><ellipse cx="100" cy="112" rx="80" ry="5" fill="#0002"/><rect x="10" y="20" width="180" height="62" rx="14" fill="url(#gw)" stroke="#c5cfe0"/><rect x="10" y="62" width="180" height="20" rx="8" fill="#e8edf6"/><path d="M28 72h144" stroke="#9fb0cc" stroke-width="3" stroke-linecap="round"/><circle cx="168" cy="38" r="4" fill="#1177bb"/><rect x="138" y="34" width="20" height="8" rx="3" fill="#cfe3f7"/><path d="M50 92c0 8 6 8 6 16M100 92c0 8 6 8 6 16M150 92c0 8 6 8 6 16" stroke="#7cc4ff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/></symbol>
+<symbol id="p-fr" viewBox="0 0 120 200"><ellipse cx="60" cy="194" rx="46" ry="5" fill="#0002"/><rect x="14" y="6" width="92" height="184" rx="10" fill="url(#gs)" stroke="#a9b5c9"/><path d="M14 74h92" stroke="#8d9ab0" stroke-width="2"/><rect x="92" y="28" width="5" height="34" rx="2.5" fill="#7d899e"/><rect x="92" y="90" width="5" height="44" rx="2.5" fill="#7d899e"/><rect x="26" y="90" width="22" height="12" rx="3" fill="#1177bb" opacity=".85"/></symbol>
+<symbol id="p-wf" viewBox="0 0 140 160"><ellipse cx="70" cy="155" rx="58" ry="5" fill="#0002"/><rect x="8" y="6" width="124" height="146" rx="12" fill="url(#gw)" stroke="#c5cfe0"/><path d="M8 34h124" stroke="#d4dcea"/><rect x="18" y="16" width="34" height="9" rx="3" fill="#d4dcea"/><circle cx="110" cy="20" r="7" fill="#e2e8f2" stroke="#b8c3d6"/><circle cx="70" cy="92" r="44" fill="#cfd8e6"/><circle cx="70" cy="92" r="36" fill="#2c3e64"/><circle cx="70" cy="92" r="30" fill="#4a79b8"/><path d="M46 100c10-8 22 6 48-6v14a30 30 0 0 1-48-8z" fill="#9cc7f0"/></symbol>
+<symbol id="p-wt" viewBox="0 0 140 160"><ellipse cx="70" cy="155" rx="58" ry="5" fill="#0002"/><rect x="10" y="30" width="120" height="122" rx="10" fill="url(#gw)" stroke="#c5cfe0"/><rect x="10" y="8" width="120" height="30" rx="8" fill="#e5ebf5" stroke="#c5cfe0"/><rect x="58" y="16" width="44" height="12" rx="4" fill="#20324f"/><circle cx="30" cy="22" r="7" fill="#fff" stroke="#b8c3d6"/><rect x="24" y="44" width="92" height="40" rx="18" fill="#8fb7e3" opacity=".55"/><path d="M40 140h60" stroke="#c5cfe0" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="p-ck" viewBox="0 0 200 120"><ellipse cx="100" cy="104" rx="86" ry="6" fill="#0002"/><path d="M14 40h172l-8 56H22z" fill="url(#gk)"/><path d="M14 40h172" stroke="#596173" stroke-width="2"/><circle cx="62" cy="64" r="22" fill="none" stroke="#ff5a36" stroke-width="2.5" opacity=".9"/><circle cx="62" cy="64" r="13" fill="none" stroke="#ff8a50" stroke-width="2" opacity=".7"/><circle cx="138" cy="64" r="22" fill="none" stroke="#6d7588" stroke-width="2"/><rect x="82" y="84" width="36" height="6" rx="3" fill="#3d4559"/><circle cx="90" cy="87" r="1.6" fill="#ff5a36"/><circle cx="100" cy="87" r="1.6" fill="#fff"/><circle cx="110" cy="87" r="1.6" fill="#fff"/></symbol>
+<symbol id="p-hd" viewBox="0 0 200 140"><rect x="84" y="4" width="32" height="58" fill="url(#gs)" stroke="#a9b5c9"/><path d="M26 92 84 60h32l58 32z" fill="url(#gs)" stroke="#a9b5c9"/><path d="M18 92h164v12H18z" fill="url(#gk)"/><path d="M36 92 84 66" stroke="#9cc7f0" stroke-width="5" opacity=".6"/><circle cx="160" cy="98" r="2" fill="#7cc4ff"/><circle cx="150" cy="98" r="2" fill="#7cc4ff"/><path d="M60 114c0 6 4 6 4 12M100 114c0 6 4 6 4 12M140 114c0 6 4 6 4 12" stroke="#b8c3d6" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="p-rc" viewBox="0 0 160 140"><ellipse cx="80" cy="132" rx="58" ry="6" fill="#0002"/><path d="M22 58h116v54a18 18 0 0 1-18 18H40a18 18 0 0 1-18-18z" fill="url(#gw)" stroke="#c5cfe0"/><path d="M18 58c0-26 28-38 62-38s62 12 62 38z" fill="#c0392b"/><path d="M30 50c8-14 26-22 50-22" stroke="#fff" stroke-width="4" opacity=".35" fill="none" stroke-linecap="round"/><rect x="56" y="80" width="48" height="24" rx="6" fill="#1f2a44"/><rect x="62" y="86" width="22" height="8" rx="2" fill="#5fd1ff"/><circle cx="95" cy="90" r="3" fill="#ff7a59"/></symbol>
+<symbol id="p-wh" viewBox="0 0 200 130"><ellipse cx="100" cy="124" rx="80" ry="5" fill="#0002"/><rect x="14" y="20" width="172" height="84" rx="42" fill="url(#gw)" stroke="#c5cfe0"/><circle cx="56" cy="62" r="16" fill="#e8edf6" stroke="#b8c3d6"/><path d="M56 52v10l6 5" stroke="#1177bb" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M96 54h70" stroke="#d4dcea" stroke-width="6" stroke-linecap="round"/><path d="M60 104v14M140 104v14" stroke="#9aa6bb" stroke-width="5"/></symbol>
+<symbol id="p-fn" viewBox="0 0 120 200"><ellipse cx="60" cy="194" rx="40" ry="5" fill="#0002"/><path d="M57 102h6v80h-6z" fill="#9aa6bb"/><ellipse cx="60" cy="186" rx="34" ry="8" fill="#dfe6f2" stroke="#b8c3d6"/><circle cx="60" cy="60" r="50" fill="#eef3fb" stroke="#b8c3d6" stroke-width="2"/><circle cx="60" cy="60" r="44" fill="none" stroke="#c5cfe0" stroke-dasharray="2 6"/><g fill="#1177bb" opacity=".85"><path d="M60 60c-6-22 4-38 16-34s8 22-16 34z"/><path d="M60 60c22-6 38 4 34 16s-22 8-34-16z"/><path d="M60 60c6 22-4 38-16 34s-8-22 16-34z"/><path d="M60 60c-22 6-38-4-34-16s22-8 34 16z"/></g><circle cx="60" cy="60" r="7" fill="#1b2f86"/></symbol>
+<symbol id="p-wp" viewBox="0 0 120 200"><ellipse cx="60" cy="194" rx="44" ry="5" fill="#0002"/><rect x="16" y="8" width="88" height="182" rx="10" fill="url(#gw)" stroke="#c5cfe0"/><rect x="16" y="8" width="88" height="40" rx="10" fill="#1b2f86"/><rect x="34" y="20" width="52" height="14" rx="4" fill="#5fd1ff"/><path d="M40 70h40v86H40z" fill="#dff1ff" stroke="#9cc7f0"/><path d="M48 80h24M48 92h24M48 104h24M48 116h24M48 128h24M48 140h24" stroke="#7cc4ff" stroke-width="2"/></symbol>
+</svg>
+
+<header>
+ <div class="hd">
+  <a class="brand" href="#top"><img src="logo_icon.png" alt="Logo Quân Hiền"><span><b>Điện máy Quân Hiền</b><small>Điện máy · Điện lạnh · Nhà bếp</small></span></a>
+  <nav class="top"><a href="#san-pham">Sản phẩm</a><a href="#dich-vu">Dịch vụ</a><a href="#lien-he">Liên hệ</a></nav>
+  <a class="btn call" href="tel:0982031091"><svg viewBox="0 0 24 24"><use href="#i-ph"/></svg><span>0982 031 091</span></a>
+ </div>
+</header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-ph" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol><symbol id="i-z" viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.7 1.4 5.1 3.7 6.7L5 22l3.9-2.1c1 .3 2 .4 3.1.4 5.5 0 10-3.9 10-8.6S17.5 3 12 3zm-3.6 11H5.9v-.8l2-2.8H6v-1h2.4v.8l-2 2.8h2zm1.8 0H9.2V9.4h1zm3.9 0h-.9l-.1-.3a1.4 1.4 0 0 1-.8.4 1.7 1.7 0 0 1 0-3.4c.3 0 .6.1.8.3v-.2h1zm2.2-1.7a1.7 1.7 0 1 1 1.7 1.7 1.7 1.7 0 0 1-1.7-1.7z"/></symbol></svg>
+
+<section class="hero band" id="top">
+ <div class="wrap">
+  <div>
+   <h1>Điều hòa, tủ lạnh, máy giặt, bếp chính hãng ngay tại Lục Nam</h1>
+   <p>Bán hàng, lắp đặt tận nhà, sửa chữa và bảo hành tại chỗ. Xem giá ngay trên điện thoại, cần tư vấn thì gọi hoặc nhắn Zalo cho cửa hàng.</p>
+   <div class="acts">
+    <a class="btn call" href="tel:0982031091"><svg viewBox="0 0 24 24"><use href="#i-ph"/></svg>Gọi 0982 031 091</a>
+    <a class="btn zalo" href="https://zalo.me/0982031091"><svg viewBox="0 0 24 24"><use href="#i-z"/></svg>Nhắn Zalo</a>
+    <a class="btn ghost" href="#san-pham">Xem sản phẩm</a>
+   </div>
+   <div class="addr"><svg viewBox="0 0 24 24"><use href="#i-pin"/></svg>Ngã tư Thanh Xuân, xã Lục Nam, tỉnh Bắc Ninh</div>
+  </div>
+  <svg class="scene" viewBox="0 0 520 380" role="img" aria-label="Minh họa gian hàng điện máy">
+   <defs><linearGradient id="fl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".18"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs>
+   <rect x="20" y="20" width="480" height="290" rx="26" fill="#ffffff14" stroke="#ffffff30"/>
+   <path d="M0 312h520v68H0z" fill="url(#fl)"/>
+   <circle cx="430" cy="78" r="38" fill="#ffffff18"/>
+   <use href="#p-ac" x="150" y="36" width="230" height="138"/>
+   <use href="#p-fr" x="40" y="120" width="120" height="200"/>
+   <use href="#p-wf" x="168" y="170" width="140" height="160"/>
+   <use href="#p-wp" x="420" y="150" width="96" height="170"/>
+   <use href="#p-rc" x="318" y="236" width="104" height="92"/>
+   <use href="#p-ck" x="300" y="180" width="130" height="78"/>
+  </svg>
+ </div>
+</section>
+
+<section class="band" id="san-pham">
+ <div class="wrap">
+  <h2>Sản phẩm đang bán</h2>
+  <p class="note" id="sample" hidden>Đây là sản phẩm mẫu để xem bố cục. Giá thật và hàng thật sẽ lấy từ bảng Google Sheet của cửa hàng.</p>
+  <div class="bar">
+   <div class="chips" id="chips" role="group" aria-label="Danh mục"></div>
+   <label class="search"><svg viewBox="0 0 24 24"><path d="M10 2a8 8 0 0 1 6.3 12.9l5.4 5.4-1.4 1.4-5.4-5.4A8 8 0 1 1 10 2zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/></svg><input id="q" type="search" placeholder="Tìm: điều hòa 12000, tủ lạnh..." aria-label="Tìm sản phẩm"></label>
+  </div>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<section class="band svc" id="dich-vu">
+ <div class="wrap">
+  <h2>Sửa chữa, lắp đặt, bảo hành tận nơi</h2>
+  <p class="lead">Thợ của cửa hàng đến tận nhà trong khu vực Lục Nam và các xã lân cận. Gọi trước để hẹn giờ, báo giá rõ ràng trước khi làm.</p>
+  <div class="sgrid">
+   <div class="s"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><h3>Sửa chữa</h3><ul><li>Điều hòa không lạnh, chảy nước, báo lỗi</li><li>Tủ lạnh không đông, kêu to</li><li>Máy giặt không vắt, không cấp nước</li><li>Bếp từ, bình nóng lạnh, quạt</li></ul></div>
+   <div class="s"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div><h3>Lắp đặt</h3><ul><li>Lắp điều hòa mới, đi ống đồng âm tường</li><li>Tháo lắp, di dời điều hòa</li><li>Lắp bình nóng lạnh, máy lọc nước</li><li>Lắp bếp từ, máy hút mùi</li></ul></div>
+   <div class="s"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Bảo hành</h3><ul><li>Hỗ trợ bảo hành chính hãng</li><li>Tiếp nhận bảo hành ngay tại cửa hàng</li><li>Kiểm tra tại nhà khi máy có sự cố</li></ul></div>
+   <div class="s"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2v20M4.9 6.9l14.2 10.2M19.1 6.9 4.9 17.1"/></svg></div><h3>Vệ sinh, bảo dưỡng</h3><ul><li>Vệ sinh điều hòa định kỳ</li><li>Nạp gas, kiểm tra áp suất</li><li>Vệ sinh lồng máy giặt</li></ul></div>
+  </div>
+  <div class="acts" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px">
+   <a class="btn call" href="tel:0982031091"><svg viewBox="0 0 24 24"><use href="#i-ph"/></svg>Gọi đặt lịch thợ</a>
+   <a class="btn zalo" href="https://zalo.me/0982031091"><svg viewBox="0 0 24 24"><use href="#i-z"/></svg>Gửi ảnh lỗi qua Zalo</a>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="lien-he">
+ <div class="wrap">
+  <h2>Liên hệ cửa hàng</h2>
+  <div class="ct">
+   <div class="phones" id="phones"></div>
+   <div class="map">
+    <svg viewBox="0 0 600 300" role="img" aria-label="Sơ đồ ngã tư Thanh Xuân">
+     <rect width="600" height="300" fill="#dfeadf"/>
+     <path d="M0 120h600v60H0zM270 0h60v300h-60z" fill="#f7f4ec"/>
+     <path d="M0 150h600M300 0v300" stroke="#e5b842" stroke-width="3" stroke-dasharray="16 12"/>
+     <rect x="40" y="30" width="80" height="60" rx="6" fill="#c9d8c9"/><rect x="380" y="200" width="110" height="70" rx="6" fill="#c9d8c9"/><rect x="430" y="30" width="120" height="60" rx="6" fill="#c9d8c9"/>
+     <rect x="340" y="40" width="70" height="66" rx="8" fill="#1b2f86"/>
+     <text x="375" y="80" fill="#fff" font-size="15" font-weight="700" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif">QH</text>
+     <path d="M375 6a20 20 0 0 0-20 20c0 15 20 34 20 34s20-19 20-34A20 20 0 0 0 375 6z" fill="#e0262b" transform="translate(0 -6)"/><circle cx="375" cy="20" r="7" fill="#fff"/>
+     <text x="150" y="208" fill="#3b4a35" font-size="15" font-family="Be Vietnam Pro,sans-serif">Ngã tư Thanh Xuân</text>
+    </svg>
+    <div class="in"><span>Ngã tư Thanh Xuân, xã Lục Nam, tỉnh Bắc Ninh</span><a class="btn call" style="background:var(--navy)" href="https://www.google.com/maps/search/?api=1&query=Ng%C3%A3%20t%C6%B0%20Thanh%20Xu%C3%A2n%2C%20L%E1%BB%A5c%20Nam%2C%20B%E1%BA%AFc%20Ninh">Chỉ đường Google Maps</a></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <img src="logo_full.png" alt="Logo Điện máy Quân Hiền">
+  <div><b style="color:#fff">Điện máy Quân Hiền</b><br>Ngã tư Thanh Xuân, xã Lục Nam, tỉnh Bắc Ninh<br>Hotline: 0982 031 091 · 0966 028 688 · 0961 607 863</div>
+ </div>
+</footer>
+
+<div class="fab">
+ <a class="zalo" href="https://zalo.me/0982031091" aria-label="Nhắn Zalo">Zalo</a>
+ <a class="call" href="tel:0982031091" aria-label="Gọi cửa hàng"><svg viewBox="0 0 24 24"><use href="#i-ph"/></svg></a>
+</div>
+
+<dialog id="dlg"><div id="dbody"></div></dialog>
+
+<script>
+{
+const TEL='0982031091';
+const PHONES=['0982031091','0966028688','0961607863'];
+const fmtPhone=p=>p.replace(/(\d{4})(\d{3})(\d{3})/,'$1 $2 $3');
+const CATS=[['all','Tất cả','p-ac'],['dieu-hoa','Điều hòa','p-ac'],['tu-lanh','Tủ lạnh','p-fr'],['may-giat','Máy giặt','p-wf'],['nha-bep','Nhà bếp','p-ck'],['dan-dung','Điện dân dụng','p-fn']];
+// ===== CẤU HÌNH: dán ID bảng Google Sheet vào đây (phần giữa /d/ và /edit trong link) =====
+const SHEET_ID='';
+// Hàng mẫu, chỉ dùng khi chưa nối Google Sheet hoặc không tải được
+let P=[
+ {c:'dan-dung',n:'Máy lọc nước âm tủ bếp siêu mỏng ANJIER X3',p:7990000,o:9990000,img:'data:image/webp;base64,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',s:['Lắp âm tủ bếp, thân siêu mỏng 374 × 155 × 413 mm','RO không bình chứa, 2 lõi thay nhanh (CFIII và RO 400G), 4 cấp lọc','Lưu lượng 1 lít/phút, khoảng 1,5 m³/ngày','Lõi CFIII dùng 12 tháng, màng RO dùng 36 tháng']}
+];
+let SAMPLE=false;
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').trim();
+// Chọn hình vẽ theo tên khi chưa có ảnh thật
+const ICONS=[['dieu hoa','p-ac'],['tu lanh','p-fr'],['tu dong','p-fr'],['tu mat','p-fr'],['cua tren','p-wt'],['may giat','p-wf'],['may say','p-wf'],['bep','p-ck'],['hut mui','p-hd'],['noi com','p-rc'],['binh nong','p-wh'],['quat','p-fn'],['loc nuoc','p-wp']];
+const CATMAP={'dieu hoa':'dieu-hoa','tu lanh':'tu-lanh','may giat':'may-giat','nha bep':'nha-bep','bep':'nha-bep','dien dan dung':'dan-dung','dan dung':'dan-dung'};
+const iconOf=p=>{const t=norm(p.n);const f=ICONS.find(x=>t.includes(x[0]));return f?f[1]:({'dieu-hoa':'p-ac','tu-lanh':'p-fr','may-giat':'p-wf','nha-bep':'p-ck'}[p.c]||'p-fn')};
+// Link ảnh Google Drive -> link ảnh hiển thị được
+const imgUrl=u=>{u=String(u||'').trim();if(!/^https?:\/\//.test(u))return u?'anh/'+u:'';const m=u.match(/\/d\/([\w-]{20,})|[?&]id=([\w-]{20,})/);return /drive\.google\.com/.test(u)&&m?'https://lh3.googleusercontent.com/d/'+(m[1]||m[2]):u};
+function parseCSV(t){const R=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);R.push(r);r=[];f=''}else f+=c}if(f||r.length){r.push(f);R.push(r)}return R}
+const num=v=>+String(v||'').replace(/[^\d]/g,'')||0;
+async function loadSheet(){
+ if(!SHEET_ID)return;
+ try{
+  const r=await fetch('https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:csv');
+  if(!r.ok)throw 0;
+  const rows=parseCSV(await r.text()).slice(1);
+  const L=rows.filter(x=>x[1]&&x[1].trim()&&!/^khong|^an$/.test(norm(x[6]))).map(x=>({c:CATMAP[norm(x[0])]||'dan-dung',n:x[1].trim(),p:num(x[2]),o:num(x[3])||0,img:imgUrl(x[4]),s:String(x[5]||'').split(/[;\n]/).map(v=>v.trim()).filter(Boolean)}));
+  if(L.length){P=L;SAMPLE=false;draw()}
+ }catch(e){}
+}
+const vnd=n=>n?n.toLocaleString('vi-VN')+'₫':'Liên hệ';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ico='<svg viewBox="0 0 24 24"><use href="#i-ph"/></svg>',zic='<svg viewBox="0 0 24 24"><use href="#i-z"/></svg>';
+const cta=p=>`<div class="cta"><a class="btn call" href="tel:${TEL}">${ico}Gọi ngay</a><a class="btn zalo" href="https://zalo.me/${TEL}">${zic}Nhắn Zalo</a></div>`;
+const pic=p=>p.img?`<img src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy">`:`<svg><use href="#${p.i||iconOf(p)}"/></svg>`;
+const pct=p=>p.o>p.p&&p.p?`<span class="tag">-${Math.round((1-p.p/p.o)*100)}%</span>`:'';
+let cat='all';
+try{cat=localStorage.getItem('qh-cat')||'all'}catch(e){}
+if(cat!=='all'&&!P.some(p=>p.c===cat))cat='all';
+const chips=document.getElementById('chips'),grid=document.getElementById('grid'),q=document.getElementById('q');
+function draw(){
+ chips.innerHTML=CATS.filter(c=>c[0]==='all'||P.some(p=>p.c===c[0])).map(c=>`<button class="chip" data-c="${c[0]}" aria-pressed="${c[0]===cat}"><svg viewBox="0 0 24 24"><use href="#${c[2]}"/></svg>${c[1]}</button>`).join('');
+ const t=norm(q.value.trim());
+ const L=P.map((p,k)=>({...p,k})).filter(p=>(cat==='all'||p.c===cat)&&(!t||norm(p.n+' '+p.s.join(' ')).includes(t)));
+ document.getElementById('sample').hidden=!SAMPLE;
+ grid.innerHTML=L.length?L.map(p=>`<article class="card"><button class="pic" data-k="${p.k}" aria-label="Xem chi tiết ${esc(p.n)}">${pct(p)}${pic(p)}</button><div class="body"><h3>${esc(p.n)}</h3><div class="pr"><b>${vnd(p.p)}</b>${p.o>p.p?`<s>${vnd(p.o)}</s>`:''}</div><ul class="specs">${p.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${cta(p)}</div></article>`).join('')
+ :`<div class="empty">Chưa có sản phẩm phù hợp. Gọi <b>${fmtPhone(TEL)}</b> để cửa hàng tư vấn và báo giá.</div>`;
+}
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;try{localStorage.setItem('qh-cat',cat)}catch(e){}draw()});
+q.addEventListener('input',draw);
+const dlg=document.getElementById('dlg'),db=document.getElementById('dbody');
+grid.addEventListener('click',e=>{const b=e.target.closest('.pic');if(!b)return;const p=P[+b.dataset.k];
+ db.innerHTML=`<div class="pic">${pct(p)}${pic(p)}<button class="x" aria-label="Đóng">×</button></div><div class="body"><h3>${esc(p.n)}</h3><div class="pr"><b>${vnd(p.p)}</b>${p.o>p.p?`<s>${vnd(p.o)}</s>`:''}</div><ul class="specs">${p.s.map(x=>`<li>${esc(x)}</li>`).join('')}<li>Giao hàng, lắp đặt tận nhà khu vực Lục Nam</li></ul><p class="note">Giá có thể thay đổi, gọi ${fmtPhone(TEL)} để có giá tốt nhất hôm nay.</p>${cta(p)}</div>`;
+ try{dlg.showModal()}catch(err){dlg.setAttribute('open','')}});
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.x'))dlg.close()});
+document.getElementById('phones').innerHTML=PHONES.map((p,i)=>`<div class="ph"><div><small style="color:var(--mute)">${i?'Hotline '+(i+1):'Hotline chính'}</small><br><b>${fmtPhone(p)}</b></div><div class="g"><a class="btn call" href="tel:${p}">${ico}Gọi</a><a class="btn zalo" href="https://zalo.me/${p}">Zalo</a></div></div>`).join('')+`<p class="note">Nếu gọi chưa được, anh chị cứ nhắn Zalo, cửa hàng sẽ gọi lại.</p>`;
+draw();
+loadSheet();
+}
+</script>
+</body>
+</html>
